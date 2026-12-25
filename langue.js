@@ -146,7 +146,9 @@ function syll(ph){const S=[];let cur=[],seen=false;
    cur.push(p);seen=true;
   }else cur.push(p);}
  if(cur.length)S.push(cur);return S;}
-function spell(s){let r='';for(let i=0;i<s.length;i++){const p=s[i],nx=s[i+1],pv=s[i-1];
+/* ejaan bacaan: Indonesia, atau Inggris kalau menu bukan Indonesia/Melayu */
+let EJ=0;const EJEN={i:'ee',u:'oo','ü':'ü',Y:'ü','é':'ay','è':'eh',e:'uh',o:'oh',a:'ah',an:'ahn',on:'ohn','èn':'ehn',eun:'uhn'};
+function spell(s){if(EJ)return s.map((p,i)=>EJEN[p]||(p==='n'&&i===s.length-1&&i?'nn':p)).join('');let r='';for(let i=0;i<s.length;i++){const p=s[i],nx=s[i+1],pv=s[i-1];
  if(p=='Y')r+='ü';else if(p=='n'&&!nx&&pv)r+='nn';
  else if(p=='y')r+=(pv&&!VOW.has(pv)&&nx&&pv!='y')?'i':'y';
  else r+=p;}return r;}
@@ -157,7 +159,7 @@ const LIA={};
 'un on en mon ton son bon aucun rien bien certain'.split(' ').forEach(w=>LIA[w]='n');
 'est sont petit grand quand cent vingt tout font vont ont'.split(' ').forEach(w=>LIA[w]='t');
 const NOUNLIA=/^(heures?|ans?|euros?|amis?|amies?|enfants?|œufs?|étudiants?|élèves?|hommes?|autres?|août|avril|octobre|années?|étages?|invités?|oranges?|étoiles?|hôtels?|appartements?|oignons?|ampoules?)$/;
-function caraBaca(text){
+function caraBaca(text,en=0){EJ=en;
  let s=digits2words(text).toLowerCase().replace(/’/g,"'").replace(/\(([^)]*)\)/g,'').replace(/\//g,' , ');
  const toks=s.match(/[a-zàâäéèêëîïôöùûüçœ'\-]+|[.,;:!?…«»—\n]+/g)||[];
  const W=[]; // {ph, brk}

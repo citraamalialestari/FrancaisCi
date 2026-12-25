@@ -71,3 +71,12 @@ mark{background:var(--miel);color:var(--ink);border-radius:5px;box-shadow:0 0 0 
 .chip:has(.tr){flex-direction:column;align-items:flex-start;gap:0;padding-block:7px}.chip[aria-pressed=true] .tr{color:inherit}h3 .tr{margin-top:2px}
 summary{min-height:44px;padding:10px 0;box-sizing:border-box}
 .f{text-wrap:pretty}
+.tile[style*="text-align:center"],[style*="text-align:center"] .f,[style*="text-align:center"] .cb,[style*="text-align:center"] .tr{text-align:center}
+.abc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.abc .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:92px;padding:9px 3px;text-align:center}.abc .tile *{text-align:center}.abc b{font-size:27px;line-height:1.1}.abc .nm{font-size:16px;font-weight:700;line-height:1.15}.abc .cb{font-size:13px;line-height:1.15}
+.avas button{display:grid;place-items:center;overflow:hidden;padding:5px 2px}
+.idl,.ear,.prp,.wgl,.wgr{transform-box:fill-box;animation:id0 3.2s ease-in-out var(--d,0s) infinite}.idl{transform-origin:50% 100%}.i1{animation-name:id1;animation-duration:3.8s}.i2{animation-name:id2;animation-duration:2.9s}
+@keyframes id0{0%,100%{transform:none}50%{transform:translateY(-4px)}}@keyframes id1{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}@keyframes id2{0%,100%{transform:none}50%{transform:scale(1.03,.96)}}
+.ear{transform-origin:50% 100%;animation:ear 4.4s ease-in-out var(--d,0s) infinite}@keyframes ear{0%,68%,100%{transform:none}74%,86%{transform:rotate(5deg)}80%,92%{transform:rotate(-5deg)}}
+.prp{transform-origin:50% 60%;animation:prp 2.4s ease-in-out var(--d,0s) infinite}@keyframes prp{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(9deg)}}
+.wgl{transform-origin:100% 50%;animation:wg .9s ease-in-out infinite}.wgr{transform-origin:0 50%;animation:wg .9s ease-in-out infinite}@keyframes wg{50%{transform:scaleX(.8)}}
+.an .eye{animation-delay:var(--d,0s)}

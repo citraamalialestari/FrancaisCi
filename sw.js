@@ -1,5 +1,5 @@
 /* Français Cifocus. Hanya menghapus cache berawalan "fcf-" dan cache lama aplikasi Prancis ("francais-"). */
-const CACHE='fcf-v1';
+const CACHE='fcf-v2';
 const FILES=['./','./index.html','./labo.html','./manifest.webmanifest','./app.css','./langue.js','./menu.js','./titres.js','./art.js','./core.js','./moteur.js','./pages.js','./arena.js','./sim.js','./boot.js','./data-vocab.js','./data-lecons.js','./data-questions.js','./data-textes.js','./data-culture.js','./data-pron.js','./data-histoire.js','./data-examen.js','./data-tr.js','./icon-180.png','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>(n.startsWith('fcf-')||n.startsWith('francais-'))&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim()).then(()=>self.clients.matchAll()).then(a=>a.forEach(c=>c.postMessage({v:CACHE})))));

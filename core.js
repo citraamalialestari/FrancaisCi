@@ -1,5 +1,5 @@
 'use strict';
-const VER='fcf-v1';window.D=window.D||{};
+const VER='fcf-v2';window.D=window.D||{};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 /* ---------- penyimpanan: semua nama berawalan fcf_ ---------- */
 const PRE='fcf_';
@@ -32,7 +32,7 @@ const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,(m
 /* petunjuk berbahasa Prancis + terjemahannya */
 const IN=k=>{const i=INK.indexOf(k),a=INS[CFG.lang];return CFG.lang==='fr'||i<0||!a?'':a.split('|')[i]};
 const ins=(k,tag='p',c='ins')=>`<${tag} class="${c}"><span class="f" lang="fr">${esc(k)}</span>${IN(k)?`<span class="tr" dir="auto">${esc(IN(k))}</span>`:''}</${tag}>`;
-const cbOn=()=>IDM();const cb=t=>cbOn()?`<span class="cb">${esc(caraBaca(t))}</span>`:'';
+const cbOn=()=>CFG.lang!=='fr';const cb=t=>cbOn()?`<span class="cb">${esc(caraBaca(t,!IDM()))}</span>`:'';
 /* ---------- utilitas ---------- */
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},pick=a=>a[Math.random()*a.length|0],ri=(a,b)=>a+(Math.random()*(b-a+1)|0),uniq=a=>[...new Set(a)],p2=n=>String(n).padStart(2,'0');
 const el=h=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstElementChild};

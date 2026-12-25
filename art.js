@@ -90,7 +90,7 @@ const SCN=[
  [['kind',18,100,{h:[[1,'lantern']],t:-3}],['gasp',60,60,{d:['sprout','glow']}],['calm',-34,-34,{d:['tea']}],['sure',22,120,{h:[[1,'lens']],t:5}],['kind',22,140,{h:[[1,'pencil']],b:['books'],n:1,l:0}]],
  [['shy',-26,-26,{t:-5,d:['plaster','sweat']}],['bold',118,118,{d:['band'],w:14}],['oops',20,118,{h:[[1,'umbrella']],t:3}],['calm',-34,-34,{d:['tea','plaster']}]]];
 /* ---------- teman-teman Lulu (120 × 120) ---------- */
-const ey=(a,b,y,r=5)=>[a,b].map(x=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${INC}"/><circle cx="${x+r*.35}" cy="${y-r*.35}" r="${r*.36}" fill="#fff"/>`).join('');
+const ey=(a,b,y,r=5)=>`<g class="eye">`+[a,b].map(x=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${INC}"/><circle cx="${x+r*.35}" cy="${y-r*.35}" r="${r*.36}" fill="#fff"/>`).join('')+'</g>';
 const sm=(x,y,w=7)=>ln(`M${x-w} ${y}Q${x} ${y+w} ${x+w} ${y}`,INC,3);
 const ck=(a,b,y)=>el_(a,y,6,4,'#f2a58e')+el_(b,y,6,4,'#f2a58e');
 const AN={
@@ -118,7 +118,14 @@ const AN={
  vache:()=>pa('M32 32C20 30 16 20 18 12C26 14 34 20 38 28ZM88 32C100 30 104 20 102 12C94 14 86 20 82 28Z','#d9c7a8')+pa('M30 48Q6 44 6 54Q16 66 32 60ZM90 48Q114 44 114 54Q104 66 88 60Z','#54433f')+pa('M60 24C84 24 92 42 88 62C84 84 76 96 60 96C44 96 36 84 32 62C28 42 36 24 60 24Z','#fbf6ee')+pa('M60 26C84 26 92 42 88 62C80 66 68 58 66 46C65 38 62 32 60 26Z','#54433f')+el_(60,86,26,17,'#f0b9b0')+ey(46,74,58)+`<circle cx="75.500" cy="56" r="2" fill="#fff"/>`+el_(51,84,3,4,'#8e4f4a')+el_(69,84,3,4,'#8e4f4a')+sm(60,92,7)+pa('M30 30C30 8 50 4 66 6C88 8 98 20 92 32C74 24 48 22 30 30Z','#c56a4b')+ln('M64 6q0 -6 5 -7','#a9543a',4),
  chien:()=>el_(60,60,36,37,'#e2bd88')+pa('M30 34C12 34 6 58 14 78C24 84 34 68 36 48ZM90 34C108 34 114 58 106 78C96 84 86 68 84 48Z','#a9714b')+el_(60,76,20,16,'#fbf0df')+ey(46,74,56)+el_(60,68,8,6,INC)+sm(54,76,5)+sm(66,76,5)+pa('M55 82Q60 94 65 82Z','#e58a83')+pa('M30 94Q60 108 90 94L92 102Q60 116 28 102Z','#c56a4b')+`<circle cx="60" cy="108" r="7" fill="#ffd666"/>`,
  abeille:()=>`<g transform="translate(-6 0) scale(.55)">${el_(120,176,42,46,HN)}</g>`};
-const art=(n,z=64)=>n==='lulu'?`<svg class="art" viewBox="42 18 156 146" width="${z}" height="${z}" aria-hidden="true">${lulu(['kind',null,null]).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>`:`<svg class="art" viewBox="-2 -8 124 130" width="${z}" height="${z}" aria-hidden="true">${(AN[n]||AN.ours)()}</svg>`;
+/* bagian yang bergerak: telinga atau sayap (bentuk pertama) dan benda yang dibawa (grup terakhir) */
+const hidup=n=>{let s=(AN[n]||AN.ours)();
+ if(n==='papillon'){const p=s.match(/^(<path[^>]*>)(<path[^>]*>)/);if(p)s=`<g class="wgl">${p[1]}</g><g class="wgr">${p[2]}</g>`+s.slice(p[0].length)}
+ else if(/^(lapin|chat|ane|chevre|renard|chauve|coccinelle|cochon|vache|cerf|canard)$/.test(n)&&n!=='canard')s=s.replace(/^<path[^>]*>/,m=>`<g class="ear">${m}</g>`);
+ const k=s.lastIndexOf('<g transform="translate(');if(k>s.length*.45&&s.endsWith('</g>'))s=s.slice(0,k)+`<g class="prp">${s.slice(k)}</g>`;return s};
+let artN=0;
+/* z: ukuran. 'lulu' = badan utuh, 'visage' = wajah Lulu untuk lingkaran profil */
+const art=(n,z=64)=>{const l=n==='lulu'||n==='visage',d=-((artN++*.73)%5).toFixed(2);return l?`<svg class="art" viewBox="${n==='lulu'?'6 10 228 232':'42 18 156 146'}" width="${z}" height="${z}" aria-hidden="true">${lulu(['kind',null,null]).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>`:`<svg class="art an" viewBox="-2 -8 124 130" width="${z}" height="${z}" style="--d:${d}s" aria-hidden="true"><g class="idl i${artN%3}">${hidup(n)}</g></svg>`};
 /* ---------- kebun lavender: berubah menurut jam ---------- */
 const jam=(h=new Date().getHours())=>h>=5&&h<10?'pagi':h<16&&h>=10?'siang':h<19&&h>=16?'sore':'malam';
 const cyp=(x,y,s,c='t2')=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-3" y="-8" width="6" height="12" class="tk"/><path d="M0 -84C16 -54 17 -22 9 -6Q0 0 -9 -6C-17 -22 -16 -54 0 -84Z" class="${c}"/></g>`;
