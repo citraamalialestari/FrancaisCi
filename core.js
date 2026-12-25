@@ -1,5 +1,5 @@
 'use strict';
-const VER='fcf-v2';window.D=window.D||{};
+const VER='fcf-v1.3';window.D=window.D||{};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 /* ---------- penyimpanan: semua nama berawalan fcf_ ---------- */
 const PRE='fcf_';
@@ -26,12 +26,14 @@ const IDM=()=>CFG.lang==='id'||CFG.lang==='ms';
 const L=s=>{if(!s||CFG.lang==='fr')return'';if(IDM())return s;const t=D.tr||{};return(t[CFG.lang]&&t[CFG.lang][s])||(t.en&&(t.en[s]||t.en[s.replace(/\*/g,'')]))||(/^[\d\s]+$/.test(s)?s:'')};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const tr=s=>{const t=L(s);return t?`<span class="tr" lang="${IDM()?'id':(D.tr||{})[CFG.lang]?CFG.lang:'en'}" dir="auto">${mdt(t)}</span>`:''};
-const mdt=s=>esc(s).replace(/\*(.+?)\*/g,'<b lang="fr" dir="ltr">$1</b>');
+const mdt=s=>esc(s).replace(/\*(.+?)\*/g,(m,t)=>/^-|→|\+|…|\/|^[^a-zà-ÿ]*$/i.test(t)?`<b lang="fr" dir="ltr">${t}</b>`:`<i class="t" lang="fr" dir="ltr" data-say="${t}">${t}</i>`);
 /* teks Prancis: *kata* bisa ditekan */
 const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,(m,t)=>/^-|^\W*$/.test(t)?`<b>${t}</b>`:`<i class="t" data-say="${t}">${t}</i>`);
 /* petunjuk berbahasa Prancis + terjemahannya */
 const IN=k=>{const i=INK.indexOf(k),a=INS[CFG.lang];return CFG.lang==='fr'||i<0||!a?'':a.split('|')[i]};
 const ins=(k,tag='p',c='ins')=>`<${tag} class="${c}"><span class="f" lang="fr">${esc(k)}</span>${IN(k)?`<span class="tr" dir="auto">${esc(IN(k))}</span>`:''}</${tag}>`;
+/* teks penjelasan menurut bahasa menu: Prancis, Indonesia/Melayu, selain itu Inggris */
+const E3=(f,i,e)=>CFG.lang==='fr'?f:IDM()?i:e;
 const cbOn=()=>CFG.lang!=='fr';const cb=t=>cbOn()?`<span class="cb">${esc(caraBaca(t,!IDM()))}</span>`:'';
 /* ---------- utilitas ---------- */
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},pick=a=>a[Math.random()*a.length|0],ri=(a,b)=>a+(Math.random()*(b-a+1)|0),uniq=a=>[...new Set(a)],p2=n=>String(n).padStart(2,'0');
